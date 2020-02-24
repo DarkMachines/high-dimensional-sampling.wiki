@@ -66,8 +66,14 @@ procedure. To counteract this, there are additionally four hidden functions
 implemented, which get their evaluated values from precompiled binaries. This
 makes their functional values unknown to the user.
 
-The `HiddenFunction`s are implemented in the `functions` module and have the
-following properties.
+The `HiddenFunction`s are implemented in the `functions` module. Their
+properties are listed in the table below. All of them have an optional 
+`compiled_against` input argument, which can be either '18.04' or '16.04'.
+This value indicated the binary to use for the function, which differ in
+the version of Ubuntu against they were compiled. 
+
+None of the `HiddenFunction`s have their derivative implemented.
+
 
 | Function | #dimensions | Range minimum | Range maximum |
 | ------------- |:-------------:|:-------------:| -----:|
@@ -75,9 +81,6 @@ following properties.
 | HiddenFunction2 | 4 | -7 | 7 |
 | HiddenFunction3 | 6 | 0 | 1 |
 | HiddenFunction4 | 16 | -500 | 500 |
-
-None have their derivative implemented and they don't need take any arguments 
-at initialisation.
 
 ## Defining your own `TestFunction`s
 You can define your own testfunctions by creating a class that derives from the
