@@ -1,5 +1,9 @@
 Welcome to the high-dimensional-sampling wiki!
 
+## General
+
+- [Implemented procedures and installation instructions](https://github.com/DarkMachines/high-dimensional-sampling/wiki/Procedures-and-installation-instructions)
+
 ## Step-by-step guide
 
 - Step 1: [Creating a sampling procedure](https://github.com/DarkMachines/high-dimensional-sampling/wiki/Creating-a-sampling-procedure)
