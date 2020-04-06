@@ -7,7 +7,9 @@ Note that dependencies are only necessary if you want to use *that specific* pro
 ## Optimisation
 
 ### `optimisation.Ampgo`
-- `openopt`: 
+- [openopt](https://github.com/troyshu/openopt)
+
+      pip3 install openopt
 
 ### `optimisation.CMAOptimisation`
 - [cma](https://github.com/CMA-ES/pycma)
@@ -46,7 +48,12 @@ No dependencies on external optimisation libraries, native implementation.
 No dependencies on external optimisation libraries, native implementation.
 
 ### `optimisation.TuRBO`
-- `turbo`: ...
+- [turbo](https://github.com/uber-research/TuRBO)
+**Important**: This is a different package than the one you would install with `pip`!
+
+      git clone https://github.com/uber-research/TuRBO.git
+      cd TuRBO
+      pip3 install .
 
 ## Posterior sampling
 
