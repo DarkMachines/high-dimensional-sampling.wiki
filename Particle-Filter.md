@@ -91,6 +91,29 @@ Four of these functions are implemented within the `particlefilter` module:
     q = 1 - (function_value - minimum) / (maximum - minimum)
 
 - `selector_stochastic_softmax`: Same as `selector_stochastic_linear`, but with a softmax probability function.
+
+## Survival rate
+
+A part of the samples and function values from each iteration is carried over to each next iteration. The precise points correspond to the best x% of the points (i.e. the x% points with their function values closest to the minimum). The value of x here is configurable via the `survival_rate` parameter at construction. The default for this parameter is 0.2.
+
+## Callback
+
+The ParticleFilter implements a possibility to provide a custom callback function that will be called at each iteration except the first one. This function has to be provided as the `callback` argument at construction and should have the following signature:
+
+    def callback(alg, ind, samples, values, stdevs, width, x, y)
+
+The arguments of this function are:
+
+- `alg`: the ParticleFilter object itself. Sounds weird to pass this, but it gives you direct access to all internal properties of the object, together with all object methods.
+- `ind`: Indices of the samples (and values) of the previous iteration that were used to construct the normal distributions to sample the current iteration from.
+- `samples`: The samples from the previous iteration. Can be used in combination with the `ind` argument to find the samples that were taken as the means for the gaussians to sample the current iteration from
+- `values`: Same as `samples`, but now the function values for the previous iteration.
+- `stdevs`: The standard deviations for the gaussians used to sample the current iteration. The stdevs correspond to the means `samples[ind]`.
+- `width`: The width parameter used in this iteration
+- `x`: Samples SAMPLED in this iteration. This does not include the samples that were carried over from the previous iteration. These can be collected after the run is over from the samples.csv file.
+- `y`: Function values of the samples taken this generation as passed through the `x` argument.
+
+
 ## Misc
 
 The class automatically keeps track of the iteration number in the `iteration` property. This information can be used in for example the width scheduler.
