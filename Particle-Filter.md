@@ -74,29 +74,23 @@ There are two prebaked functions like this available in the `particlefilter` mod
 
 The 10-stepped version does the same, but only after each 10 iterations.
 
-### Sample weighing
+### Sample selection
 
-In order for the algorithm to approach the minimum of the test function, all samples (i.e. 'particles') from the previous iteration are weighed. This weighing influences which samples are used as means for the sampling in the current iteration. In other words: not all samples from the previous iteration are used, a selection is made. This selection is called weighing.
+In order for the algorithm to approach the minimum of the test function, all samples (i.e. 'particles') from the previous iteration are subjected to a selection function. This selection influences which samples are used as means for the sampling in the current iteration. In other words: not all samples from the previous iteration are used, a selection is made.
 
-Weighing methods can be defined by the user and provided as `weighing_function` during construction of the algorithm class. Such a function should have the following form:
+Selection methods can be defined by the user and provided as `selector_function` during construction of the algorithm class. Such a function should have the following form:
 
-    selected_samples, selected_function_values = weighing_function(algorithm, select_n_samples, samples, function_values)
+    selected_indices, previous_samples, previous_function_values = selector_function(algorithm, select_n_samples, samples, function_values)
 
 Four of these functions are implemented within the `particlefilter` module:
 
-- `weighing_deterministic_linear`: Iteratively selects the sample that has the lowest function value. After selection of a sample, the function value of that point is artificially set to the 2nd highest unique function value.
-- `weighing_stochastic_uniform`: Samples are selected randomly with replacement.
-- `weighing_stochastic_linear` **(default)**: Samples are selected with replacement, but have different probabilities to be selected. The lowest point has the highest probability to be selected, the highest point is never selected. The function values between this minimum and maximum determine linearly the probabilities for all other points. The unnormalised probability for this selection can be written as:
+- `selector_deterministic_linear` **(default)**: Iteratively selects the sample that has the lowest function value. After selection of a sample, the function value of that point is artificially set to the 2nd highest unique function value.
+- `selector_stochastic_uniform`: Samples are selected randomly with replacement.
+- `selector_stochastic_linear`: Samples are selected with replacement, but have different probabilities to be selected. The lowest point has the highest probability to be selected, the highest point is never selected. The function values between this minimum and maximum determine linearly the probabilities for all other points. The unnormalised probability for this selection can be written as:
 
     q = 1 - (function_value - minimum) / (maximum - minimum)
 
-- `weighing_stochastic_softmax`: Same as `weighing_stochastic_linear`, but with a different probability density:
-
-    z = function_value - minimum
-    q = exp(-z)
-
-You might know this weighing under the name softmax.
-
+- `selector_stochastic_softmax`: Same as `selector_stochastic_linear`, but with a softmax probability function.
 ## Misc
 
 The class automatically keeps track of the iteration number in the `iteration` property. This information can be used in for example the width scheduler.
