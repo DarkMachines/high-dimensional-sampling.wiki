@@ -48,7 +48,7 @@ No dependencies on external optimisation libraries, native implementation.
 No dependencies on external optimisation libraries, native implementation.
 
 ### `optimisation.TuRBO`
-- [turbo](https://github.com/uber-research/TuRBO) (**Important**: This is a different package than the one you would install with `pip`!)
+- [turbo](https://github.com/uber-research/TuRBO) (**Important**: This is a different package than the one you would install with `pip install turbo`!)
 
       git clone https://github.com/uber-research/TuRBO.git
       cd TuRBO
