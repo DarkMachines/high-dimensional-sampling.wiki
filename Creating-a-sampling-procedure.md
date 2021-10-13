@@ -72,8 +72,8 @@ of the Procedure.
 
 ## Example scripts
 
-In the [examples](../examples) folder two example procedures are provided: one
-for [rejection sampling](../examples/rejection_sampling.py), a procedure for
+In the [examples](../../examples) folder two example procedures are provided: one
+for [rejection sampling](../../blob/master/examples/rejection_sampling.py), a procedure for
 posterior sampling, the other for 
-[random optimisation](../examples/random_optimisation.py), a procedure for 
+[random optimisation](../../blob/master/examples/random_optimisation.py), a procedure for 
 optimum finding.
